@@ -11,7 +11,7 @@
                         <p class="font-semibold">{{ $s->folio }} · {{ $s->asunto }}</p>
                         <p class="text-xs text-gray-500">Recibida {{ $s->fecha_recepcion?->format('d/m/Y') }} · Límite {{ $s->fecha_limite?->format('d/m/Y') }} · Estado: {{ ucfirst($s->estado) }}</p>
                     </div>
-                    <a href="{{ route('consulta.form', ['folio' => $s->folio]) }}" class="bg-[#7a1f3d] text-white rounded px-3 py-1 text-sm">Consultar</a>
+                    <form method="POST" action="{{ route('consulta.directa') }}">@csrf<input type="hidden" name="folio" value="{{ $s->folio }}"><button type="submit" style="background:#611232;color:#fff;border-radius:6px;padding:6px 14px;font-size:14px;border:0;cursor:pointer">Consultar</button></form>
                 </div>
             @empty
                 <p class="text-gray-500">Aún no hay solicitudes con tu correo. Pide en ventanilla que registren el mismo correo de tu cuenta.</p>

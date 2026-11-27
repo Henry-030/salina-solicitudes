@@ -71,3 +71,8 @@ Route::middleware(['auth', 'rol:admin'])->group(function () {
 Route::middleware(['auth', 'rol:ciudadano'])->group(function () {
     Route::get('/mis-solicitudes', [\App\Http\Controllers\CiudadanoController::class, 'index'])->name('mis-solicitudes');
 });
+
+Route::post('/consulta/directa', function (\Illuminate\Http\Request $r) {
+    $r->merge(['contacto' => auth()->user()->email]);
+    return app(\App\Http\Controllers\ConsultaController::class)->buscar($r);
+})->middleware(['auth', 'rol:ciudadano', 'throttle:10,1'])->name('consulta.directa');

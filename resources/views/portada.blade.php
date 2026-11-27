@@ -81,11 +81,14 @@
         <div class="wrap">
             <h1>Seguimiento de Solicitudes Ciudadanas</h1>
             <p>Consulta el estado de tu trámite con el folio de tu acuse.</p>
-            <form method="GET" action="{{ url('/consulta') }}" class="buscador">
+            @php $directo = auth()->check() && auth()->user()->rol === 'ciudadano'; @endphp
+            <form method="{{ $directo ? 'POST' : 'GET' }}" action="{{ $directo ? route('consulta.directa') : url('/consulta') }}" class="buscador">
+                @if($directo) @csrf @endif
                 <input name="folio" placeholder="Ejemplo: SAL-2026-00109" required>
                 <button type="submit">Buscar</button>
             </form>
-            <p class="nota">Te pediremos tu teléfono o correo para validar tu identidad.</p>
+            @if($errors->any())<p class="nota" style="background:#fff;color:#9D2449;padding:8px 14px;border-radius:8px;display:inline-block;opacity:1">{{ $errors->first() }}</p>@endif
+            <p class="nota">@if($directo) Sesión iniciada: se validará con el correo de tu cuenta. @else Te pediremos tu teléfono o correo para validar tu identidad. @endif</p>
         </div>
     </section>
 
@@ -95,11 +98,14 @@
                 <h2>Soy ciudadano</h2>
                 <p>Crea tu cuenta para ver tus solicitudes y descargar respuestas.</p>
                 <div class="botones">
-                    @auth
-                        <a class="btn btn-guinda" href="{{ auth()->user()->rol === 'ciudadano' ? route('mis-solicitudes') : route('dashboard') }}">Ir a mi panel</a>
-                    @else
+                    @guest
                         <a class="btn btn-guinda" href="{{ url('/register') }}">Crear cuenta</a>
                         <a class="btn btn-borde" href="{{ url('/login') }}">Entrar</a>
+                    @endguest
+                    @auth
+                        @if(auth()->user()->rol === 'ciudadano')
+                            <a class="btn btn-guinda" href="{{ route('mis-solicitudes') }}">Ir a mi panel</a>
+                        @endif
                     @endauth
                 </div>
             </div>
@@ -110,6 +116,11 @@
                     @guest
                         <a class="btn btn-verde" href="{{ url('/login') }}">Iniciar sesión</a>
                     @endguest
+                    @auth
+                        @if(auth()->user()->rol !== 'ciudadano')
+                            <a class="btn btn-verde" href="{{ route('dashboard') }}">Ir a mi panel</a>
+                        @endif
+                    @endauth
                 </div>
             </div>
             <div class="tarjeta">
