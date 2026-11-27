@@ -67,7 +67,7 @@
             <h3 class="font-semibold mb-2">Áreas responsables</h3>
             @foreach($s->turnados as $t)
                 <div class="border-t py-3 text-sm">
-                    <p><b>{{ $t->dependencia->nombre }}</b>
+                    <p><b>{{ $t->dependencia->nombre }}</b> <span class="text-xs text-gray-500">· {{ $t->dependencia->titular }}</span>
                         @if($t->es_copia)<span class="px-2 bg-gray-200 rounded text-xs">copia</span>@endif
                         @if($t->sugerida_por_ia)<span class="px-2 bg-purple-200 rounded text-xs">IA</span>@endif
                         · {{ ucfirst($t->estado) }} · límite {{ $t->fecha_limite?->format('d/m/Y') }}</p>
