@@ -66,8 +66,8 @@
                     <option value="{{ $d->id }}" @selected(request('dependencia')==$d->id)>{{ $d->nombre }}</option>
                 @endforeach
             </select>
-            <input type="date" name="desde" value="{{ request('desde') }}">
-            <input type="date" name="hasta" value="{{ request('hasta') }}">
+            <div><label style="display:block;font-size:12px;font-weight:600;color:#611232;margin-bottom:4px">Desde</label><input type="date" name="desde" value="{{ request('desde') }}"></div>
+            <div><label style="display:block;font-size:12px;font-weight:600;color:#611232;margin-bottom:4px">Hasta</label><input type="date" name="hasta" value="{{ request('hasta') }}"></div>
             <div style="display:flex;gap:10px;align-items:center">
                 <button type="submit" class="sd-btn sd-guinda" style="padding:9px 18px">Filtrar</button>
                 <a href="{{ route('dashboard') }}" class="sd-link" style="font-weight:500">Limpiar</a>
