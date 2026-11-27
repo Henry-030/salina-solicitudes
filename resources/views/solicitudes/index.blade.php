@@ -20,7 +20,9 @@
         @if(session('ok'))
             <div class="si-ok">{{ session('ok') }}</div>
         @endif
+        @if(in_array(auth()->user()->rol, ['admin', 'oficialia']))
         <a href="{{ route('solicitudes.create') }}" class="si-btn">+ Nueva solicitud</a>
+        @endif
 
         @php
             $semcol = ['verde'=>'#22c55e','amarillo'=>'#facc15','rojo'=>'#ef4444','azul'=>'#3b82f6'];

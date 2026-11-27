@@ -58,13 +58,17 @@
                 <small>Oficialía de Partes · Periodo 2025-2027</small>
             </div>
             <nav>
-                <a href="{{ url('/consulta') }}">Consulta</a>
                 @auth
                     @php $u = auth()->user(); $destino = $u->rol === 'ciudadano' ? route('mis-solicitudes') : route('dashboard'); @endphp
                     <a href="{{ $destino }}" class="usuario">
                         <span class="avatar">{{ strtoupper(mb_substr($u->name, 0, 1)) }}</span>
                         <span><small>{{ $u->rol === 'ciudadano' ? 'Ciudadano' : ucfirst($u->rol) }}</small><b>{{ $u->name }}</b></span>
                     </a>
+                @endauth
+                <a href="{{ url('/consulta') }}">Consulta</a>
+                @auth
+                    @php $u = auth()->user(); $destino = $u->rol === 'ciudadano' ? route('mis-solicitudes') : route('dashboard'); @endphp
+                    
                     <a href="{{ $destino }}" style="margin-left:14px">{{ $u->rol === 'ciudadano' ? 'Mis solicitudes' : 'Ir al panel' }}</a>
                     <form method="POST" action="{{ route('logout') }}" style="display:inline">
                         @csrf

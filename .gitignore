@@ -32,3 +32,5 @@ ia-service/.venv/
 .vscode/
 
 respaldo_salina.sql
+
+.env.respaldo

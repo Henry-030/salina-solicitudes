@@ -33,11 +33,15 @@
         @endif
 
         <div class="sd-acciones">
+            @if(in_array(auth()->user()->rol, ['admin', 'oficialia']))
             <a href="{{ route('solicitudes.create') }}" class="sd-btn sd-guinda">+ Nueva solicitud</a>
+            @endif
             <a href="{{ route('solicitudes.index') }}" class="sd-btn sd-blanco">Ver todas las solicitudes</a>
+            @if(in_array(auth()->user()->rol, ['admin', 'oficialia']))
             <form method="POST" action="{{ route('plazos.revisar') }}" style="margin:0">@csrf
                 <button type="submit" class="sd-btn sd-dorado">&#128276; Revisar plazos ahora</button>
             </form>
+            @endif
         </div>
 
         <div class="sd-cards">
