@@ -15,7 +15,7 @@
 @if($fondo)<img class="fondo" src="{{ $fondo }}">@endif
 <div class="cont">
  <p style="text-align:right">Salina Cruz, Oaxaca, a {{ now()->format('d/m/Y') }}</p>
- <p><b>{{ $t->dependencia->nombre }}</b><br>PRESENTE</p>
+ <p><b>{{ $t->dependencia->titular }}</b><br>{{ $t->dependencia->nombre }}<br>PRESENTE</p>
  <p style="text-align:center"><b>APERCIBIMIENTO POR FALTA DE RESPUESTA</b></p>
  <p>Por este medio se le hace de su conocimiento que la solicitud con folio <b>{{ $s->folio }}</b>, relativa a «{{ $s->asunto }}», turnada a esa área el {{ $t->fecha_canalizacion->format('d/m/Y') }}, concluyó su plazo de atención el {{ $t->fecha_limite->format('d/m/Y') }} sin que Oficialía de Partes recibiera respuesta o evidencia de atención.</p>
  <p>Se le exhorta a remitir a la brevedad la respuesta correspondiente. Se envía copia a {{ $rrhh->nombre ?? 'Recursos Humanos' }}.</p>

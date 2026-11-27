@@ -45,6 +45,7 @@ class Solicitud(BaseModel):
     telefono: Optional[str] = ""
     correo: Optional[str] = ""
     colonia: Optional[str] = ""
+    reglas: Optional[list] = None
 
 
 def norm(t: str) -> str:
@@ -56,7 +57,8 @@ def norm(t: str) -> str:
 def clasificar(s: Solicitud):
     texto = norm(f"{s.asunto} {s.descripcion}")
     areas, etiquetas = {}, []
-    for etiqueta, siglas, palabras in GRUPOS:
+    grupos = [(r["etiqueta"], r["siglas"], r["palabras"]) for r in s.reglas] if s.reglas else GRUPOS
+    for etiqueta, siglas, palabras in grupos:
         hallada = next((p for p in palabras if p in texto), None)
         if hallada:
             etiquetas.append(etiqueta)

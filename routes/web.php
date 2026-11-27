@@ -61,3 +61,9 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+Route::middleware(['auth', 'rol:admin'])->group(function () {
+    Route::get('/reglas-ia', [\App\Http\Controllers\ReglaIaController::class, 'index'])->name('reglas-ia.index');
+    Route::post('/reglas-ia', [\App\Http\Controllers\ReglaIaController::class, 'store'])->name('reglas-ia.store');
+    Route::put('/reglas-ia/{regla}', [\App\Http\Controllers\ReglaIaController::class, 'update'])->name('reglas-ia.update');
+    Route::delete('/reglas-ia/{regla}', [\App\Http\Controllers\ReglaIaController::class, 'destroy'])->name('reglas-ia.destroy');
+});

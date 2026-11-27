@@ -12,6 +12,7 @@ class TurnadoController extends Controller
         $solicitud->load('solicitante');
         try {
             $r = Http::timeout(5)->post('http://127.0.0.1:8001/clasificar', [
+                'reglas' => \App\Models\ReglaIa::paraServicio(),
                 'asunto' => $solicitud->asunto,
                 'descripcion' => $solicitud->descripcion,
                 'telefono' => $solicitud->solicitante->telefono,
