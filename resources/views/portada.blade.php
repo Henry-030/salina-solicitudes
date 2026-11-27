@@ -41,6 +41,12 @@
         .semaforo { list-style:none; padding:0; margin:10px 0 0; }
         .semaforo li { display:flex; align-items:center; gap:10px; margin:7px 0; font-size:15px; }
         .punto { width:14px; height:14px; border-radius:50%; display:inline-block; }
+        .usuario { display:inline-flex; align-items:center; gap:10px; margin-left:24px; }
+        .avatar { width:34px; height:34px; border-radius:50%; background:var(--dorado); color:#fff; font-weight:700; display:inline-flex; align-items:center; justify-content:center; }
+        .usuario small { opacity:.8; display:block; font-size:11px; line-height:1; }
+        .usuario b { font-size:14px; line-height:1.2; }
+        .btn-salir { background:transparent; border:1px solid #fff; color:#fff; border-radius:6px; padding:5px 12px; font-size:13px; cursor:pointer; margin-left:12px; }
+        .btn-salir:hover { background:#fff; color:var(--guinda); }
         footer { margin-top:40px; background:var(--verde); color:#cfe3df; font-size:13px; padding:22px 0; border-top:4px solid var(--dorado); }
     </style>
 </head>
@@ -53,7 +59,20 @@
             </div>
             <nav>
                 <a href="{{ url('/consulta') }}">Consulta</a>
-                <a href="{{ url('/login') }}">Iniciar sesión</a>
+                @auth
+                    @php $u = auth()->user(); $destino = $u->rol === 'ciudadano' ? route('mis-solicitudes') : route('dashboard'); @endphp
+                    <a href="{{ $destino }}" class="usuario">
+                        <span class="avatar">{{ strtoupper(mb_substr($u->name, 0, 1)) }}</span>
+                        <span><small>{{ $u->rol === 'ciudadano' ? 'Ciudadano' : ucfirst($u->rol) }}</small><b>{{ $u->name }}</b></span>
+                    </a>
+                    <a href="{{ $destino }}" style="margin-left:14px">{{ $u->rol === 'ciudadano' ? 'Mis solicitudes' : 'Ir al panel' }}</a>
+                    <form method="POST" action="{{ route('logout') }}" style="display:inline">
+                        @csrf
+                        <button class="btn-salir" type="submit">Salir</button>
+                    </form>
+                @else
+                    <a href="{{ url('/login') }}">Iniciar sesión</a>
+                @endauth
             </nav>
         </div>
     </header>
@@ -76,15 +95,21 @@
                 <h2>Soy ciudadano</h2>
                 <p>Crea tu cuenta para ver tus solicitudes y descargar respuestas.</p>
                 <div class="botones">
-                    <a class="btn btn-guinda" href="{{ url('/register') }}">Crear cuenta</a>
-                    <a class="btn btn-borde" href="{{ url('/login') }}">Entrar</a>
+                    @auth
+                        <a class="btn btn-guinda" href="{{ auth()->user()->rol === 'ciudadano' ? route('mis-solicitudes') : route('dashboard') }}">Ir a mi panel</a>
+                    @else
+                        <a class="btn btn-guinda" href="{{ url('/register') }}">Crear cuenta</a>
+                        <a class="btn btn-borde" href="{{ url('/login') }}">Entrar</a>
+                    @endauth
                 </div>
             </div>
             <div class="tarjeta">
                 <h2>Personal municipal</h2>
                 <p>Administración, Oficialía de Partes, áreas responsables y Recursos Humanos.</p>
                 <div class="botones">
-                    <a class="btn btn-verde" href="{{ url('/login') }}">Iniciar sesión</a>
+                    @guest
+                        <a class="btn btn-verde" href="{{ url('/login') }}">Iniciar sesión</a>
+                    @endguest
                 </div>
             </div>
             <div class="tarjeta">
