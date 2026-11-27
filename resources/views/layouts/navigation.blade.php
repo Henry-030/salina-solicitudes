@@ -16,7 +16,7 @@
                         </x-nav-link>
                     @else
                         <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                            Dashboard
+                            Tablero
                         </x-nav-link>
                         @if (in_array(Auth::user()->rol, ['admin', 'oficialia']))
                             <x-nav-link :href="route('solicitudes.create')" :active="request()->routeIs('solicitudes.create')">
@@ -77,7 +77,7 @@
             @if ($esCiudadano)
                 <x-responsive-nav-link :href="route('mis-solicitudes')" :active="request()->routeIs('mis-solicitudes')">Mis solicitudes</x-responsive-nav-link>
             @else
-                <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">Dashboard</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">Tablero</x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('solicitudes.index')">Solicitudes</x-responsive-nav-link>
             @endif
         </div>
