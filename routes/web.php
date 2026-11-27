@@ -8,7 +8,7 @@ use App\Http\Controllers\ConsultaController;
 use App\Http\Controllers\PlazoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => redirect()->route('consulta.form'));
+Route::get('/', fn () => view('portada'))->name('portada');
 
 // Portal ciudadano (público)
 Route::get('/consulta', [ConsultaController::class, 'form'])->name('consulta.form');
@@ -66,4 +66,8 @@ Route::middleware(['auth', 'rol:admin'])->group(function () {
     Route::post('/reglas-ia', [\App\Http\Controllers\ReglaIaController::class, 'store'])->name('reglas-ia.store');
     Route::put('/reglas-ia/{regla}', [\App\Http\Controllers\ReglaIaController::class, 'update'])->name('reglas-ia.update');
     Route::delete('/reglas-ia/{regla}', [\App\Http\Controllers\ReglaIaController::class, 'destroy'])->name('reglas-ia.destroy');
+});
+
+Route::middleware(['auth', 'rol:ciudadano'])->group(function () {
+    Route::get('/mis-solicitudes', [\App\Http\Controllers\CiudadanoController::class, 'index'])->name('mis-solicitudes');
 });

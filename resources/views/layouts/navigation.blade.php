@@ -5,24 +5,30 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
+                    <a href="{{ Auth::user()->rol === 'ciudadano' ? route('mis-solicitudes') : route('dashboard') }}">
                         <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
                     </a>
                 </div>
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                   <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                   @if(Auth::user()->rol !== 'ciudadano')
+<x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                    {{ __('Dashboard') }}
                 </x-nav-link>
+@endif
                    @if (in_array(Auth::user()->rol, ['admin', 'oficialia']))
                 <x-nav-link :href="route('solicitudes.create')" :active="request()->routeIs('solicitudes.create')">
                  {{ __('Nueva solicitud') }}
                 </x-nav-link>
                 @endif
-                <x-nav-link :href="route('solicitudes.index')" :active="request()->routeIs('solicitudes.index')">
+                @if(Auth::user()->rol !== 'ciudadano')
+<x-nav-link :href="route('solicitudes.index')" :active="request()->routeIs('solicitudes.index')">
                     {{ Auth::user()->rol === 'area' ? 'Mis turnados' : 'Solicitudes' }}
-                </x-nav-link>  
+                </x-nav-link>
+@else
+<x-nav-link :href=\"route('mis-solicitudes')\" :active=\"request()->routeIs('mis-solicitudes')\">Mis solicitudes</x-nav-link>
+@endif  
                 </div>
             </div>
 
@@ -75,9 +81,13 @@
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+            @if(Auth::user()->rol !== 'ciudadano')
+<x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+@else
+<x-responsive-nav-link :href=\"route('mis-solicitudes')\">Mis solicitudes</x-responsive-nav-link>
+@endif
         </div>
 
         <!-- Responsive Settings Options -->

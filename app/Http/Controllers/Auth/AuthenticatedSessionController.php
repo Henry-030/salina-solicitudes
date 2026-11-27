@@ -28,7 +28,9 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        $destino = $request->user()->rol === 'ciudadano' ? route('mis-solicitudes', absolute: false) : route('dashboard', absolute: false);
+
+        return redirect()->intended($destino);
     }
 
     /**
