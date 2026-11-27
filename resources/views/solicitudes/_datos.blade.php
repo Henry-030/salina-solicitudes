@@ -60,6 +60,12 @@
 
     <div class="dt-btns">
         <a href="{{ route('solicitudes.acuse', $s) }}" target="_blank" class="dt-btn">Imprimir acuse (PDF)</a>
+        @php
+            $tel = preg_replace('/\D/', '', $s->solicitante->telefono);
+            if (strlen($tel) === 10) { $tel = '52' . $tel; }
+            $msgWa = 'H. Ayuntamiento de Salina Cruz: hola ' . $s->solicitante->nombre . ', su solicitud con folio ' . $s->folio . ' esta en estado "' . str_replace('_', ' ', $s->estado) . '". Consulte su avance en ' . url('/consulta') . '?folio=' . $s->folio;
+        @endphp
+        <a href="https://wa.me/{{ $tel }}?text={{ rawurlencode($msgWa) }}" target="_blank" rel="noopener" class="dt-btn" style="background:#128C4A">Avisar por WhatsApp</a>
         <a href="{{ route('solicitudes.index') }}" class="dt-volver">&larr; Volver</a>
     </div>
 

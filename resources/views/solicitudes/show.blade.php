@@ -5,7 +5,9 @@
         @include('solicitudes._datos')
         
                 @if(session('error'))<div class="p-3 bg-red-100 text-red-800 rounded">{{ session('error') }}</div>@endif
+        @if(in_array(auth()->user()->rol, ['admin', 'oficialia']))
         @include('solicitudes._canalizacion')
+        @endif
         @if($s->turnados->count())
         <div class="bg-white shadow rounded p-6">
             <h3 class="font-semibold mb-2">Áreas responsables</h3>
