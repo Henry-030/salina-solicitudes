@@ -58,9 +58,12 @@ class TurnadoController extends Controller
         DB::transaction(function () use ($r, $solicitud) {
             $sug = $solicitud->sugerencia;
             $idsIa = $sug ? Dependencia::whereIn('siglas', collect($sug->areas_sugeridas)->pluck('siglas'))->pluck('id') : collect();
-            $ids = collect($r->dependencias)->map(fn ($i) => (int) $i);
+            $yaTurnadas = $solicitud->turnados()->pluck('dependencia_id')->map(fn ($i) => (int) $i);
+            $ids = collect($r->dependencias)->map(fn ($i) => (int) $i)->diff($yaTurnadas)->values();
             $copias = Dependencia::where('copia_obligatoria', true)->pluck('id')->diff($ids)->diff($solicitud->turnados()->pluck('dependencia_id'));
             $limite = now()->addWeekdays(15)->toDateString();
+
+            if ($ids->isEmpty() && $copias->isEmpty()) { return; }
 
             foreach ($ids->merge($copias)->unique() as $depId) {
                 $esCopia = $copias->contains($depId);

@@ -64,7 +64,7 @@
                 <div class="grid grid-cols-2 gap-1 text-sm">
                     @foreach($dependencias as $d)
                         <label class="flex gap-2"><input type="checkbox" name="dependencias[]" value="{{ $d->id }}" @checked(in_array($d->siglas, $sigIa))>
-                            {{ $d->nombre }} @if($d->copia_obligatoria)<span class="text-xs text-gray-400">(recibe copia)</span>@endif</label>
+                            {{ $d->nombre }} @if($d->siglas)<b style="color:#611232">({{ $d->siglas }})</b>@endif @if($d->copia_obligatoria)<span class="text-xs text-gray-400">(recibe copia)</span>@endif</label>
                     @endforeach
                 </div>
                 <button class="mt-3 px-4 py-2 bg-indigo-600 text-white rounded">Turnar a las áreas seleccionadas</button>
@@ -75,7 +75,7 @@
             <h3 class="font-semibold mb-2">Áreas responsables</h3>
             @foreach($s->turnados as $t)
                 <div class="border-t py-3 text-sm">
-                    <p><b>{{ $t->dependencia->nombre }}</b> <span class="text-xs text-gray-500">· {{ $t->dependencia->titular }}</span>
+                    <p><b>{{ $t->dependencia->nombre }}@if($t->dependencia->siglas) ({{ $t->dependencia->siglas }})@endif</b> <span class="text-xs text-gray-500">· {{ $t->dependencia->titular }}</span>
                         @if($t->es_copia)<span class="px-2 bg-gray-200 rounded text-xs">copia</span>@endif
                         @if($t->sugerida_por_ia)<span class="px-2 bg-purple-200 rounded text-xs">IA</span>@endif
                         · {{ ucfirst($t->estado) }} · límite {{ $t->fecha_limite?->format('d/m/Y') }}</p>
