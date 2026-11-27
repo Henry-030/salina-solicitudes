@@ -3,6 +3,10 @@
 **DISRUPTIC Hackathon 2026 &middot; Problem&aacute;tica #2** &middot; H. Ayuntamiento de Salina Cruz &times; Instituto Tecnol&oacute;gico de Salina Cruz
 
 Plataforma web para la **Oficial&iacute;a de Partes** del Municipio de Salina Cruz. Permite recibir, registrar, canalizar y dar seguimiento a las solicitudes ciudadanas, con un **modelo h&iacute;brido**: la ciudadan&iacute;a entrega sus documentos en ventanilla y el personal municipal los gestiona en el sistema.
+Equipo: Chitronix
+-Nolasco Jimenez Jesus Enrique 
+-Amador Lopez Carlos Armando
+-Pérez Lopez Christofer 
 
 ## Flujo del sistema
 
