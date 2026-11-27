@@ -30,3 +30,5 @@ Thumbs.db
 ia-service/__pycache__/
 ia-service/.venv/
 .vscode/
+
+respaldo_salina.sql
