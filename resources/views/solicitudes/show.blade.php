@@ -46,6 +46,14 @@
                         @if(!count($s->sugerencia->areas_sugeridas)) Sin coincidencias, elige manualmente. @endif
                     </p>
                     <p><b>Etiquetas:</b> {{ implode(', ', $s->sugerencia->etiquetas_sugeridas ?? []) ?: '—' }}</p>
+                    @if(!empty($s->sugerencia->urgencia))
+                        <p><b>Urgencia sugerida:</b>
+                            <span class="px-2 py-0.5 rounded text-white text-xs {{ ['alta'=>'bg-red-600','media'=>'bg-amber-500','baja'=>'bg-green-600'][$s->sugerencia->urgencia] ?? 'bg-gray-500' }}">{{ strtoupper($s->sugerencia->urgencia) }}</span>
+                            <span class="text-xs text-gray-500">{{ $s->sugerencia->motivo_urgencia }}</span></p>
+                    @endif
+                    @if(!empty($s->sugerencia->resumen))
+                        <p><b>Resumen:</b> {{ $s->sugerencia->resumen }}</p>
+                    @endif
                     @if(!empty($s->sugerencia->datos_faltantes))
                         <p class="text-amber-700"><b>⚠ Datos faltantes:</b> {{ implode('; ', $s->sugerencia->datos_faltantes) }}</p>
                     @endif

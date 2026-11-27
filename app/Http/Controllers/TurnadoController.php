@@ -13,6 +13,7 @@ class TurnadoController extends Controller
         try {
             $r = Http::timeout(5)->post('http://127.0.0.1:8001/clasificar', [
                 'reglas' => \App\Models\ReglaIa::paraServicio(),
+                'historial' => $this->historial($solicitud),
                 'asunto' => $solicitud->asunto,
                 'descripcion' => $solicitud->descripcion,
                 'telefono' => $solicitud->solicitante->telefono,
@@ -27,11 +28,27 @@ class TurnadoController extends Controller
             'areas_sugeridas' => $r['areas'],
             'etiquetas_sugeridas' => $r['etiquetas'],
             'datos_faltantes' => $r['datos_faltantes'],
+            'urgencia' => $r['urgencia'] ?? null,
+            'motivo_urgencia' => $r['motivo_urgencia'] ?? null,
+            'resumen' => $r['resumen'] ?? null,
             'aceptada' => null,
         ]);
         Movimiento::registrar($solicitud->id, 'sugerencia_ia', ['areas' => collect($r['areas'])->pluck('siglas')]);
 
         return back()->with('ok', 'Sugerencia de IA generada. Revísala antes de turnar.');
+    }
+
+    private function historial(Solicitud $actual): array
+    {
+        return Solicitud::withoutGlobalScope('por_area')
+            ->where('id', '!=', $actual->id)
+            ->whereHas('turnados', fn ($q) => $q->where('es_copia', false))
+            ->with(['turnados' => fn ($q) => $q->where('es_copia', false)->with('dependencia:id,siglas')])
+            ->latest('id')->limit(300)->get()
+            ->map(fn ($s) => [
+                'texto' => $s->asunto . ' ' . $s->descripcion,
+                'siglas' => $s->turnados->pluck('dependencia.siglas')->filter()->unique()->values()->all(),
+            ])->all();
     }
 
     public function store(Request $r, Solicitud $solicitud)

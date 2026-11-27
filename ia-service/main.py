@@ -1,4 +1,5 @@
 import unicodedata
+from mejoras import similares, urgencia, resumen
 from fastapi import FastAPI
 from pydantic import BaseModel
 from typing import Optional
@@ -46,6 +47,7 @@ class Solicitud(BaseModel):
     correo: Optional[str] = ""
     colonia: Optional[str] = ""
     reglas: Optional[list] = None
+    historial: Optional[list] = None
 
 
 def norm(t: str) -> str:
@@ -76,8 +78,16 @@ def clasificar(s: Solicitud):
     if len((s.descripcion or "").strip()) < 20:
         faltantes.append("Descripción más detallada del asunto")
 
+    for sg, sim in similares(texto, s.historial or []):
+        if sg not in areas:
+            areas[sg] = f"Similar a solicitudes anteriores ({int(sim * 100)}%)"
+    nivel, motivo_urg = urgencia(texto)
+
     return {
         "areas": [{"siglas": k, "motivo": v} for k, v in areas.items()],
         "etiquetas": etiquetas,
         "datos_faltantes": faltantes,
+        "urgencia": nivel,
+        "motivo_urgencia": motivo_urg,
+        "resumen": resumen(s.asunto, s.descripcion),
     }
